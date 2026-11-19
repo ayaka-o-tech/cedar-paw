@@ -1,0 +1,25 @@
+// ---- Design tokens ----
+$cream: #f7f2ea;
+$sand: #e8dccb;
+$sand-dark: #d4c2a8;
+$cedar: #7a4326;
+$ink: #2b2623;
+$muted: #6a5f57;
+$moss: #3f5e3d;
+$moss-dark: #2f472e;
+$moss-light: #f1f6ef;
+$white: #ffffff;
+$line: #d9ccb8;
+$line-dark: #5a4f48; // borders on dark backgrounds (footer)
+
+$font-body-en: "DM Sans", system-ui, sans-serif;
+$font-head-en: "Fraunces", Georgia, serif;
+$font-body-ja: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+$font-head-ja: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+// Latin digits from Fraunces, "円" from the Japanese serif
+$font-price-ja: "Fraunces", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+
+$bp-md: 760px;
+$bp-lg: 1040px;
+$gutter: 20px;
+$radius: 14px;

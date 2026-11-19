@@ -1,0 +1,99 @@
+@use "variables" as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+// Respect the OS "reduce motion" setting for all transitions and animations
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: $cream;
+  color: $ink;
+  font-family: $font-body-en;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Japanese pages: Japanese fonts, looser line height, no letter-spacing tricks
+html[lang="ja"] body {
+  font-family: $font-body-ja;
+  line-height: 1.9;
+}
+
+h1, h2, h3 {
+  font-family: $font-head-en;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+  color: $ink;
+}
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] h3 {
+  font-family: $font-head-ja;
+  line-height: 1.5;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+img { max-width: 100%; display: block; }
+a { color: $moss; }
+a:hover { color: $moss-dark; }
+
+:focus-visible {
+  outline: 3px solid $cedar;
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 $gutter;
+}
+
+.section { padding: 56px 0; }
+.section--tint { background: $sand; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $cedar;
+  margin-bottom: 0.8em;
+}
+html[lang="ja"] .eyebrow { letter-spacing: 0.08em; text-transform: none; }
+
+.lead { font-size: 1.1rem; color: $muted; max-width: 36em; }
+
+// Hidden on screen, still read by screen readers
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; // legacy browsers
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Japanese: break lines at phrase boundaries, not mid-word
+html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] .lead { word-break: keep-all; overflow-wrap: anywhere; }

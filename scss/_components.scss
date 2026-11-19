@@ -1,0 +1,232 @@
+@use "variables" as *;
+
+// ---- Demo banner ----
+.demo-banner {
+  background: $ink;
+  color: $cream;
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 8px $gutter;
+  a { color: $sand; text-decoration: underline; }
+}
+
+// ---- Header ----
+.site-header {
+  background: $cream;
+  border-bottom: 1px solid $line;
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+  }
+}
+.logo {
+  font-family: $font-head-en;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: $cedar;
+  text-decoration: none;
+}
+.lang-switch {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  a { text-decoration: none; padding: 6px 8px; }
+  // Drawn as a border so screen readers do not read a "|" character
+  a + a { border-left: 1px solid $muted; }
+  a[aria-current="page"] { font-weight: 700; color: $ink; }
+}
+
+// ---- Buttons ----
+.btn {
+  display: inline-block;
+  background: $moss;
+  color: $white;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 30px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  &:hover { background: $moss-dark; color: $white; }
+  &--block { display: block; width: 100%; text-align: center; }
+}
+
+// ---- Placeholder tiles (swap for real photos) ----
+.ph {
+  background: linear-gradient(135deg, $sand, $sand-dark);
+  border-radius: $radius;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 14px;
+  color: $muted;
+  font-size: 0.8rem;
+  min-height: 140px;
+}
+
+// ---- Hero ----
+.hero {
+  padding: 48px 0 64px;
+  .container {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  .ph { min-height: 280px; }
+  @media (min-width: $bp-md) {
+    .container { grid-template-columns: 1.1fr 0.9fr; }
+    .ph { min-height: 420px; }
+  }
+  // Text-only hero without a photo column (index.html)
+  &--single .container { grid-template-columns: 1fr; }
+}
+
+// ---- Feature cards ----
+.cards {
+  display: grid;
+  gap: 18px;
+  @media (min-width: $bp-md) { grid-template-columns: repeat(3, 1fr); }
+}
+.card {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 24px;
+  h3 { margin-bottom: 0.4em; }
+  p { margin: 0; color: $muted; }
+}
+
+// ---- Ingredients ----
+.ingredients {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  @media (min-width: $bp-md) { grid-template-columns: repeat(5, 1fr); }
+  .ph { min-height: 120px; font-weight: 600; color: $ink; }
+}
+.origin-note { margin-top: 20px; color: $muted; }
+
+// ---- Tables ----
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $white;
+  border-radius: $radius;
+  overflow: hidden;
+  font-size: 0.95rem;
+  th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid $line;
+    vertical-align: top;
+  }
+  thead th { background: $moss; color: $white; }
+  tbody th { font-weight: 600; width: 32%; }
+  td.us { font-weight: 700; color: $moss-dark; }
+}
+.table-note { font-size: 0.85rem; color: $muted; margin-top: 10px; }
+
+// ---- Buy box ----
+.buybox {
+  background: $white;
+  border: 2px solid $moss;
+  border-radius: $radius;
+  padding: 28px;
+  max-width: 520px;
+  .ph { min-height: 200px; margin-bottom: 20px; }
+  .price {
+    font-family: $font-head-en;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 12px 0 4px;
+  }
+  .price__tax {
+    font-family: $font-body-ja;
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-left: 0.2em;
+  }
+  .price-note { color: $muted; font-size: 0.9rem; margin-bottom: 18px; }
+}
+html[lang="ja"] .buybox .price { font-family: $font-price-ja; }
+
+// Fieldset reset for the plan options
+.choices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid $line;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  input { margin-top: 6px; accent-color: $moss; }
+  &:has(input:checked) { border-color: $moss; background: $moss-light; }
+  small { display: block; color: $muted; }
+}
+.demo-note { font-size: 0.82rem; color: $muted; margin-top: 12px; }
+
+// ---- Voices (demo) ----
+.badge {
+  display: inline-block;
+  background: $cedar;
+  color: $white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+}
+
+// ---- FAQ ----
+details {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  summary { font-weight: 700; cursor: pointer; }
+  p { margin: 12px 0 0; color: $muted; }
+}
+
+// ---- Footer ----
+.site-footer {
+  background: $ink;
+  color: $cream;
+  padding: 40px 0;
+  font-size: 0.9rem;
+  a { color: $cream; }
+  h2 { color: $cream; font-size: 1rem; }
+  &__brand {
+    font-family: $font-head-en;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.6em;
+  }
+  .legal {
+    margin-top: 24px;
+    table { background: transparent; color: $cream; font-size: 0.85rem; }
+    th, td { border-color: $line-dark; padding: 10px 12px; }
+    tbody th { width: 34%; }
+    .table-wrap + h2 { margin-top: 24px; }
+  }
+  // $muted is too dark on the footer background
+  .table-note { color: $line; }
+}
+
+// ---- Intro (index.html) ----
+.compare-links {
+  display: grid;
+  gap: 18px;
+  @media (min-width: $bp-md) { grid-template-columns: 1fr 1fr; }
+}
