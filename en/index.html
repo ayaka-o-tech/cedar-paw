@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/main.css">
 </head>
@@ -46,7 +46,7 @@
           <p class="lead">Small-batch, single-protein dog treats made with five simple ingredients in Oregon, USA.</p>
           <a class="btn" href="#buy">Shop now</a>
         </div>
-        <div class="ph" role="img" aria-label="Photo placeholder: a happy dog with a bag of treats">Photo: dog with treats</div>
+        <img class="hero__image hero__image--photo" src="../assets/hero-en.webp" alt="A smiling golden retriever lying in tall grass" width="1000" height="1250">
       </div>
     </section>
 
@@ -57,9 +57,9 @@
         <h2>Do you know what's in your dog's treats?</h2>
         <p class="lead">Many treats list more than ten ingredients. Ours has five.</p>
         <div class="cards">
-          <div class="card"><h3>Simple ingredients</h3><p>Real salmon, sweet potato, and nothing you can't pronounce.</p></div>
-          <div class="card"><h3>Small-batch baked</h3><p>Made in batches of 500 bags so every bag stays fresh.</p></div>
-          <div class="card"><h3>Gentle on sensitive tummies</h3><p>Grain-free, with no artificial colors or flavors.</p></div>
+          <div class="card"><h3 class="card__title">Simple ingredients</h3><p class="card__text">Real salmon, sweet potato, and nothing you can't pronounce.</p></div>
+          <div class="card"><h3 class="card__title">Small-batch baked</h3><p class="card__text">Made in batches of 500 bags so every bag stays fresh.</p></div>
+          <div class="card"><h3 class="card__title">Gentle on sensitive tummies</h3><p class="card__text">Grain-free, with no artificial colors or flavors.</p></div>
         </div>
       </div>
     </section>
@@ -68,15 +68,15 @@
     <section class="section">
       <div class="container">
         <p class="eyebrow">What's inside</p>
-        <h2>From our kitchen to your dog's bowl.</h2>
+        <h2>From our kitchen to your dog.</h2>
         <p class="lead">We bake every batch in small ovens and test for quality before it ships.</p>
-        <div class="ingredients">
-          <div class="ph" role="img" aria-label="Salmon">Salmon</div>
-          <div class="ph" role="img" aria-label="Sweet potato">Sweet potato</div>
-          <div class="ph" role="img" aria-label="Chickpea flour">Chickpea flour</div>
-          <div class="ph" role="img" aria-label="Coconut oil">Coconut oil</div>
-          <div class="ph" role="img" aria-label="Rosemary extract">Rosemary extract</div>
-        </div>
+        <ul class="ingredients">
+          <li class="ingredient"><img class="ingredient__photo" src="../assets/ingredient-salmon.webp" alt="Raw salmon steaks" width="800" height="600" loading="lazy"><span class="ingredient__name">Salmon</span></li>
+          <li class="ingredient"><img class="ingredient__photo" src="../assets/ingredient-sweet-potato.webp" alt="A pile of sweet potatoes" width="800" height="600" loading="lazy"><span class="ingredient__name">Sweet potato</span></li>
+          <li class="ingredient"><img class="ingredient__photo" src="../assets/ingredient-chickpea-flour.webp" alt="Chickpea flour in a bowl" width="800" height="600" loading="lazy"><span class="ingredient__name">Chickpea flour</span></li>
+          <li class="ingredient"><img class="ingredient__photo" src="../assets/ingredient-coconut-oil.webp" alt="Halved coconuts and a bottle of coconut oil" width="800" height="600" loading="lazy"><span class="ingredient__name">Coconut oil</span></li>
+          <li class="ingredient"><img class="ingredient__photo" src="../assets/ingredient-rosemary.webp" alt="Fresh rosemary sprigs" width="800" height="600" loading="lazy"><span class="ingredient__name">Rosemary extract</span></li>
+        </ul>
         <p class="origin-note">Ingredients: salmon, sweet potato, chickpea flour, coconut oil, rosemary extract.</p>
       </div>
     </section>
@@ -87,13 +87,13 @@
         <p class="eyebrow">Compare</p>
         <h2>Cedar &amp; Paw vs. typical treats</h2>
         <div class="table-wrap">
-          <table>
+          <table class="data-table">
             <thead><tr><th scope="col"><span class="visually-hidden">Item</span></th><th scope="col">Cedar &amp; Paw</th><th scope="col">Typical treats</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Ingredients</th><td class="us">5</td><td>10+</td></tr>
-              <tr><th scope="row">Artificial colors</th><td class="us">None</td><td>Often used</td></tr>
-              <tr><th scope="row">Grains</th><td class="us">Grain-free</td><td>Often used</td></tr>
-              <tr><th scope="row">Batch size</th><td class="us">Small-batch</td><td>Mass-produced</td></tr>
+              <tr><th scope="row">Ingredients</th><td class="data-table__ours">5</td><td>10+</td></tr>
+              <tr><th scope="row">Artificial colors</th><td class="data-table__ours">None</td><td>Often used</td></tr>
+              <tr><th scope="row">Grains</th><td class="data-table__ours">Grain-free</td><td>Often used</td></tr>
+              <tr><th scope="row">Batch size</th><td class="data-table__ours">Small-batch</td><td>Mass-produced</td></tr>
             </tbody>
           </table>
         </div>
@@ -106,17 +106,16 @@
         <p class="eyebrow">Shop</p>
         <h2>Salmon &amp; Sweet Potato Treats</h2>
         <div class="buybox" data-buybox data-locale="en-US" data-currency="USD" data-base="24" data-discount="0.1">
-          <div class="ph" role="img" aria-label="Photo placeholder: product bag">Photo: product bag, 8 oz</div>
+          <img class="buybox__photo" src="../assets/product-bag.webp" alt="A kraft paper bag of Cedar &amp; Paw Salmon &amp; Sweet Potato treats, 8 oz" width="1200" height="750" loading="lazy">
           <p>8 oz bag</p>
           <fieldset class="choices">
             <legend class="visually-hidden">Choose a plan</legend>
             <label class="choice"><input type="radio" name="plan" value="once"><span><strong>One-time purchase</strong></span></label>
             <label class="choice"><input type="radio" name="plan" value="subscribe" checked><span><strong>Subscribe &amp; save 10%</strong><small>Delivered every 4 weeks. Skip or cancel anytime.</small></span></label>
           </fieldset>
-          <p class="price" aria-live="polite" aria-atomic="true"><span data-price>$21.60</span></p>
-          <p class="price-note">Free shipping over $50.</p>
-          <button class="btn btn--block" type="button">Add to cart (demo)</button>
-          <p class="demo-note">Demo only. No real checkout.</p>
+          <p class="buybox__price" aria-live="polite" aria-atomic="true"><span data-price>$21.60</span></p>
+          <p class="buybox__price-note">Free shipping over $50.</p>
+          <button class="btn btn--block" type="button">Add to cart</button>
         </div>
       </div>
     </section>
@@ -127,7 +126,7 @@
         <p class="eyebrow">Feeding guide</p>
         <h2>How many treats a day?</h2>
         <div class="table-wrap">
-          <table>
+          <table class="data-table">
             <thead><tr><th scope="col">Dog size</th><th scope="col">Treats per day</th></tr></thead>
             <tbody>
               <tr><th scope="row">Small (up to 10 lb)</th><td>2–3</td></tr>
@@ -136,20 +135,21 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">Demo values. Adjust meals so treats stay a small part of the daily diet.</p>
+        <p class="note">Adjust meals so treats stay a small part of the daily diet.</p>
       </div>
     </section>
 
-    <!-- 7. Voices (demo) -->
+    <!-- 7. Voices -->
     <section class="section">
       <div class="container">
         <p class="eyebrow">Reviews</p>
         <h2>What dog owners say</h2>
         <div class="cards">
-          <div class="card"><span class="badge">Sample text</span><p>Placeholder review. These are not real customers.</p></div>
-          <div class="card"><span class="badge">Sample text</span><p>Placeholder review. These are not real customers.</p></div>
-          <div class="card"><span class="badge">Sample text</span><p>Placeholder review. These are not real customers.</p></div>
+          <figure class="card voice"><blockquote class="voice__quote">Five ingredients I can actually read. They break into small pieces, so they work great for training.</blockquote><figcaption class="voice__owner">Luna&rsquo;s mom, 3-year-old border collie</figcaption></figure>
+          <figure class="card voice"><blockquote class="voice__quote">The subscription is easy. When we&rsquo;re stocked up, I just skip a month.</blockquote><figcaption class="voice__owner">Max&rsquo;s dad, 6-year-old Labrador</figcaption></figure>
+          <figure class="card voice"><blockquote class="voice__quote">My beagle hears the bag open from across the house. That says it all.</blockquote><figcaption class="voice__owner">Daisy&rsquo;s mom, 9-year-old beagle</figcaption></figure>
         </div>
+        <p class="note">Reviews shown are fictional, written for this demo.</p>
       </div>
     </section>
 
@@ -158,10 +158,10 @@
       <div class="container">
         <p class="eyebrow">FAQ</p>
         <h2>Shipping, returns and more</h2>
-        <details><summary>Do you ship internationally?</summary><p>Yes, we ship worldwide. Standard delivery takes 7–14 business days. Duties and taxes may apply.</p></details>
-        <details><summary>What is your return policy?</summary><p>Free returns within 30 days.</p></details>
-        <details><summary>Can I cancel my subscription?</summary><p>Yes. Skip a delivery or cancel anytime from your account.</p></details>
-        <details><summary>My dog has allergies. Can I give these treats?</summary><p>Please check the ingredient list and ask your vet if you are unsure.</p></details>
+        <details class="faq-item"><summary class="faq-item__question">Do you ship internationally?</summary><p class="faq-item__answer">Yes, we ship worldwide. Standard delivery takes 7–14 business days. Duties and taxes may apply.</p></details>
+        <details class="faq-item"><summary class="faq-item__question">What is your return policy?</summary><p class="faq-item__answer">Free returns within 30 days.</p></details>
+        <details class="faq-item"><summary class="faq-item__question">Can I cancel my subscription?</summary><p class="faq-item__answer">Yes. Skip a delivery or cancel anytime from your account.</p></details>
+        <details class="faq-item"><summary class="faq-item__question">My dog has allergies. Can I give these treats?</summary><p class="faq-item__answer">Please check the ingredient list and ask your vet if you are unsure.</p></details>
       </div>
     </section>
   </main>

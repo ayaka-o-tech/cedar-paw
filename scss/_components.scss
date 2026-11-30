@@ -1,12 +1,18 @@
 @use "variables" as *;
 
+// =========================================================
+// Shared
+// =========================================================
+
 // ---- Demo banner ----
 .demo-banner {
   background: $ink;
   color: $cream;
-  font-size: 0.82rem;
+  font-size: $fs-sm;
   text-align: center;
   padding: 8px $gutter;
+  text-wrap: balance;
+  &:lang(ja) { word-break: auto-phrase; }
   a { color: $sand; text-decoration: underline; }
 }
 
@@ -16,9 +22,13 @@
   border-bottom: 1px solid $line;
   .container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 8px 12px;
     min-height: 64px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 }
 .logo {
@@ -31,7 +41,7 @@
 .lang-switch {
   display: flex;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: $fs-md;
   a { text-decoration: none; padding: 6px 8px; }
   // Drawn as a border so screen readers do not read a "|" character
   a + a { border-left: 1px solid $muted; }
@@ -44,27 +54,34 @@
   background: $moss;
   color: $white;
   border: 0;
-  border-radius: 999px;
+  border-radius: $radius-pill;
   padding: 14px 30px;
   font: inherit;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.15s ease;
   &:hover { background: $moss-dark; color: $white; }
-  &--block { display: block; width: 100%; text-align: center; }
-}
-
-// ---- Placeholder tiles (swap for real photos) ----
-.ph {
-  background: linear-gradient(135deg, $sand, $sand-dark);
-  border-radius: $radius;
-  display: flex;
-  align-items: flex-end;
-  padding: 12px 14px;
-  color: $muted;
-  font-size: 0.8rem;
-  min-height: 140px;
+  &--block { display: block; width: 100%; }
+  &--ghost {
+    background: transparent;
+    color: $moss;
+    border: 2px solid $moss;
+    &:hover { background: $moss-light; color: $moss-dark; }
+  }
+  // Buttons on the dark contact panel
+  &--light {
+    background: $cream;
+    color: $ink;
+    &:hover { background: $white; color: $ink; }
+  }
+  &--outline-light {
+    background: transparent;
+    color: $cream;
+    border: 2px solid $sand-dark;
+    &:hover { background: rgba($white, 0.12); color: $white; }
+  }
 }
 
 // ---- Hero ----
@@ -74,17 +91,18 @@
     display: grid;
     gap: 32px;
     align-items: center;
+    @media (min-width: $bp-md) { grid-template-columns: 1.1fr 0.9fr; }
   }
-  .ph { min-height: 280px; }
-  @media (min-width: $bp-md) {
-    .container { grid-template-columns: 1.1fr 0.9fr; }
-    .ph { min-height: 420px; }
+  &__image { width: 100%; border-radius: $radius; }
+  // Photo fills the column next to the text on wider screens
+  &__image--photo {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    @media (min-width: $bp-md) { height: 100%; min-height: 420px; }
   }
-  // Text-only hero without a photo column (index.html)
-  &--single .container { grid-template-columns: 1fr; }
 }
 
-// ---- Feature cards ----
+// ---- Cards ----
 .cards {
   display: grid;
   gap: 18px;
@@ -95,40 +113,226 @@
   border: 1px solid $line;
   border-radius: $radius;
   padding: 24px;
-  h3 { margin-bottom: 0.4em; }
-  p { margin: 0; color: $muted; }
+  &__title { margin-bottom: 0.4em; }
+  &__text { margin: 0; color: $muted; }
 }
+
+// ---- Data tables ----
+.table-wrap { overflow-x: auto; }
+.data-table {
+  background: $white;
+  border-radius: $radius;
+  overflow: hidden;
+  font-size: $fs-md;
+  th, td { padding: 14px 16px; border-bottom: 1px solid $line; }
+  thead th { background: $moss; color: $white; }
+  tbody th { font-weight: 600; width: 32%; }
+  &__ours { font-weight: 700; color: $moss-dark; }
+}
+
+// =========================================================
+// Overview page (index.html)
+// =========================================================
+
+// Links to the two sample pages
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  a {
+    padding: 10px 14px;
+    border-radius: $radius-pill;
+    font-size: $fs-md;
+    font-weight: 700;
+    color: $muted;
+    text-decoration: none;
+    &:hover { color: $ink; background: $sand; }
+  }
+}
+
+.compare-links {
+  display: grid;
+  gap: 18px;
+  @media (min-width: $bp-md) { grid-template-columns: 1fr 1fr; }
+}
+
+// ---- Before / After preview ----
+.ba-grid {
+  display: grid;
+  gap: 20px;
+  @media (min-width: $bp-md) { grid-template-columns: 1fr 1fr; }
+}
+.browser {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: $shadow;
+  // Column layout so the price and button line up at the bottom of both cards
+  display: flex;
+  flex-direction: column;
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-bottom: 1px solid $line;
+    background: $cream;
+  }
+  &__dot { width: 10px; height: 10px; border-radius: 50%; background: $sand-dark; flex: none; }
+  &__url {
+    font-size: $fs-xs;
+    color: $muted;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: $radius-pill;
+    padding: 3px 12px;
+    margin-left: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  &__body { flex: 1; display: flex; flex-direction: column; padding: 22px; }
+  &__title { font-size: 1.35rem; line-height: 1.4; }
+  &__sub { color: $muted; font-size: $fs-md; line-height: 1.75; margin: 0 0 16px; }
+  &__action { margin-top: 24px; align-self: flex-start; } // keep the button its own width
+}
+.lang-tag {
+  display: inline-block;
+  font-size: $fs-xs;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: $radius-pill;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  align-self: flex-start; // keep the tag its own width inside the column
+  &--en { background: $tag-en-bg; color: $tag-en-text; }
+  &--ja { background: $moss-light; color: $moss-dark; letter-spacing: 0.06em; }
+}
+.spec-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  li {
+    font-size: $fs-md;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.65;
+    &::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: $sand-dark;
+      flex: none;
+    }
+  }
+}
+// Price, then the shipping note on its own line (same position at every width)
+.price-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto; // sits at the bottom of the preview card
+  border-top: 1px dashed $line;
+  padding-top: 16px;
+  &__amount {
+    font-family: $font-head-en;
+    font-size: 1.5rem;
+    font-weight: 700;
+    &:lang(ja) { font-family: $font-price-ja; }
+    small { font-size: $fs-sm; font-weight: 400; color: $muted; font-family: $font-body-en; }
+    small:lang(ja) { font-family: $font-body-ja; }
+  }
+  &__ship { font-size: $fs-sm; color: $muted; }
+}
+
+// ---- "What changed" table: one card per row on small phones ----
+// Written with max-width so the default stays a normal table
+@media (max-width: $bp-sm) {
+  .changes-table {
+    thead { display: none; }
+    &, tbody, tr, th, td { display: block; width: 100%; }
+    tr { border-bottom: 2px solid $line; padding: 10px 0; }
+    tbody th { font-family: $font-head-en; font-size: $fs-base; padding-bottom: 2px; border: 0; }
+    td { border: 0; padding: 4px 16px; }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      font-size: $fs-xs;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: $cedar;
+    }
+  }
+}
+
+// ---- Process steps ----
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @media (min-width: $bp-md) { grid-template-columns: repeat(3, 1fr); }
+}
+.step {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 20px;
+  &__num {
+    font-family: $font-head-en;
+    color: $cedar;
+    font-weight: 700;
+    font-size: $fs-sm;
+    letter-spacing: 0.1em;
+  }
+  &__title { font-size: $fs-base; margin: 8px 0 6px; }
+  &__text { font-size: $fs-sm; color: $muted; margin: 0; line-height: 1.75; }
+}
+
+// ---- Contact panel ----
+.contact-cta {
+  background: $moss-dark;
+  color: $cream;
+  border-radius: $radius-lg;
+  padding: 38px 30px;
+  &__text {
+    color: $sand;
+    line-height: 1.85;
+    max-width: 38em;
+    a { color: $cream; }
+  }
+  &__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 16px; }
+}
+
+// =========================================================
+// Product pages (en/, ja/)
+// =========================================================
 
 // ---- Ingredients ----
 .ingredients {
   display: grid;
   gap: 14px;
   grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   @media (min-width: $bp-md) { grid-template-columns: repeat(5, 1fr); }
-  .ph { min-height: 120px; font-weight: 600; color: $ink; }
+}
+.ingredient {
+  &__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: $radius; }
+  &__name { display: block; margin-top: 8px; font-weight: 600; }
 }
 .origin-note { margin-top: 20px; color: $muted; }
-
-// ---- Tables ----
-.table-wrap { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: $white;
-  border-radius: $radius;
-  overflow: hidden;
-  font-size: 0.95rem;
-  th, td {
-    padding: 14px 16px;
-    text-align: left;
-    border-bottom: 1px solid $line;
-    vertical-align: top;
-  }
-  thead th { background: $moss; color: $white; }
-  tbody th { font-weight: 600; width: 32%; }
-  td.us { font-weight: 700; color: $moss-dark; }
-}
-.table-note { font-size: 0.85rem; color: $muted; margin-top: 10px; }
 
 // ---- Buy box ----
 .buybox {
@@ -137,24 +341,26 @@ table {
   border-radius: $radius;
   padding: 28px;
   max-width: 520px;
-  .ph { min-height: 200px; margin-bottom: 20px; }
-  .price {
+  &__photo { width: 100%; border-radius: $radius; margin-bottom: 20px; }
+  &__price {
     font-family: $font-head-en;
     font-size: 2.2rem;
     font-weight: 700;
     margin: 12px 0 4px;
+    &:lang(ja) { font-family: $font-price-ja; }
   }
-  .price__tax {
+  // "（税込）" stays in the body font next to the serif price
+  &__tax {
     font-family: $font-body-ja;
-    font-size: 0.95rem;
+    font-size: $fs-md;
     font-weight: 400;
     margin-left: 0.2em;
   }
-  .price-note { color: $muted; font-size: 0.9rem; margin-bottom: 18px; }
+  &__price-note { color: $muted; font-size: $fs-md; margin-bottom: 18px; }
+  &__note { font-size: $fs-sm; color: $muted; margin-top: 12px; }
 }
-html[lang="ja"] .buybox .price { font-family: $font-price-ja; }
 
-// Fieldset reset for the plan options
+// Plan options (a fieldset of radio buttons)
 .choices {
   border: 0;
   padding: 0;
@@ -166,7 +372,7 @@ html[lang="ja"] .buybox .price { font-family: $font-price-ja; }
   gap: 12px;
   align-items: flex-start;
   border: 1px solid $line;
-  border-radius: 10px;
+  border-radius: $radius-sm;
   padding: 14px;
   margin-bottom: 10px;
   cursor: pointer;
@@ -174,29 +380,23 @@ html[lang="ja"] .buybox .price { font-family: $font-price-ja; }
   &:has(input:checked) { border-color: $moss; background: $moss-light; }
   small { display: block; color: $muted; }
 }
-.demo-note { font-size: 0.82rem; color: $muted; margin-top: 12px; }
 
-// ---- Voices (demo) ----
-.badge {
-  display: inline-block;
-  background: $cedar;
-  color: $white;
-  font-size: 0.75rem;
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 2px 10px;
-  margin-bottom: 10px;
+// ---- Voices ----
+.voice {
+  margin: 0;
+  &__quote { margin: 0; color: $muted; }
+  &__owner { margin-top: 12px; font-size: $fs-sm; color: $muted; }
 }
 
 // ---- FAQ ----
-details {
+.faq-item {
   background: $white;
   border: 1px solid $line;
-  border-radius: 10px;
+  border-radius: $radius-sm;
   padding: 16px 18px;
   margin-bottom: 10px;
-  summary { font-weight: 700; cursor: pointer; }
-  p { margin: 12px 0 0; color: $muted; }
+  &__question { font-weight: 700; }
+  &__answer { margin: 12px 0 0; color: $muted; }
 }
 
 // ---- Footer ----
@@ -204,29 +404,24 @@ details {
   background: $ink;
   color: $cream;
   padding: 40px 0;
-  font-size: 0.9rem;
+  font-size: $fs-md;
   a { color: $cream; }
-  h2 { color: $cream; font-size: 1rem; }
   &__brand {
     font-family: $font-head-en;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: $fs-base;
     margin-bottom: 0.6em;
   }
-  .legal {
-    margin-top: 24px;
-    table { background: transparent; color: $cream; font-size: 0.85rem; }
-    th, td { border-color: $line-dark; padding: 10px 12px; }
-    tbody th { width: 34%; }
-    .table-wrap + h2 { margin-top: 24px; }
-  }
-  // $muted is too dark on the footer background
-  .table-note { color: $line; }
 }
 
-// ---- Intro (index.html) ----
-.compare-links {
-  display: grid;
-  gap: 18px;
-  @media (min-width: $bp-md) { grid-template-columns: 1fr 1fr; }
+// Legal notices in the Japanese footer
+.legal {
+  margin-top: 24px;
+  &__title { font-size: $fs-base; }
+  .table-wrap + &__title { margin-top: 24px; }
+  &__table {
+    font-size: $fs-sm;
+    th, td { padding: 10px 12px; border-bottom: 1px solid $line-dark; }
+    th { font-weight: 600; width: 34%; }
+  }
 }

@@ -10,7 +10,7 @@
   const discount = Number(box.dataset.discount); // e.g. 0.1
 
   // Japanese pages show prices as 3,480円, not with a yen sign.
-  // The "(税込)" label is static text in the HTML.
+  // The "（税込）" label is static text in the HTML.
   const isYen = currency === "JPY";
   const formatter = isYen
     ? new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })

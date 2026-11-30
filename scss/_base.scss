@@ -20,7 +20,7 @@ body {
   background: $cream;
   color: $ink;
   font-family: $font-body-en;
-  font-size: 1rem;
+  font-size: $fs-base;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
@@ -30,29 +30,40 @@ html[lang="ja"] body {
   font-family: $font-body-ja;
   line-height: 1.9;
 }
+// Japanese blocks inside an English page (index.html preview)
+body [lang="ja"] { font-family: $font-body-ja; }
 
+// Headings inherit the text color, so they also work on dark panels
 h1, h2, h3 {
   font-family: $font-head-en;
   font-weight: 600;
   line-height: 1.25;
   margin: 0 0 0.6em;
-  color: $ink;
 }
-html[lang="ja"] h1,
-html[lang="ja"] h2,
-html[lang="ja"] h3 {
+// :lang(ja) covers whole Japanese pages and Japanese blocks inside English pages
+h1:lang(ja),
+h2:lang(ja),
+h3:lang(ja) {
   font-family: $font-head-ja;
   line-height: 1.5;
+  // Break lines at phrase boundaries, not mid-word
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
 h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
-h3 { font-size: 1.15rem; }
+h3 { font-size: $fs-lg; }
 
 p { margin: 0 0 1em; }
-img { max-width: 100%; display: block; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: $moss; }
 a:hover { color: $moss-dark; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; }
+
+summary { cursor: pointer; }
 
 :focus-visible {
   outline: 3px solid $cedar;
@@ -61,7 +72,7 @@ a:hover { color: $moss-dark; }
 
 .container {
   width: 100%;
-  max-width: 1040px;
+  max-width: $container-width;
   margin: 0 auto;
   padding: 0 $gutter;
 }
@@ -72,14 +83,19 @@ a:hover { color: $moss-dark; }
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.78rem;
+  font-size: $fs-xs;
   font-weight: 700;
   color: $cedar;
   margin-bottom: 0.8em;
 }
-html[lang="ja"] .eyebrow { letter-spacing: 0.08em; text-transform: none; }
 
-.lead { font-size: 1.1rem; color: $muted; max-width: 36em; }
+.lead { font-size: $fs-lg; color: $muted; max-width: 36em; }
+// Even line lengths, breaks between phrases (Chrome/Edge; others keep normal wrapping)
+.lead:lang(ja) { text-wrap: balance; word-break: auto-phrase; }
+
+// Small print under a table or a group of cards
+.note { font-size: $fs-sm; color: $muted; margin-top: 10px; }
+.note--on-dark { color: $line; } // $muted is too dark on dark backgrounds
 
 // Hidden on screen, still read by screen readers
 .visually-hidden {
@@ -94,6 +110,3 @@ html[lang="ja"] .eyebrow { letter-spacing: 0.08em; text-transform: none; }
   white-space: nowrap !important;
   border: 0 !important;
 }
-
-// Japanese: break lines at phrase boundaries, not mid-word
-html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] .lead { word-break: keep-all; overflow-wrap: anywhere; }

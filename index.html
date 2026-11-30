@@ -14,61 +14,145 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Lora:wght@600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <div class="demo-banner">Sample project with a fictional brand. Not a real store.</div>
+  <div class="demo-banner">Sample project with a fictional brand. Not a real store. <span lang="ja">架空ブランドの見本です。</span></div>
 
-  <main>
-    <section class="hero hero--single">
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="#top">Cedar &amp; Paw</a>
+      <nav class="page-nav" aria-label="Sample pages">
+        <a href="en/index.html">Before: English</a>
+        <a href="ja/index.html" lang="ja">After: 日本語</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
       <div class="container">
         <div>
           <p class="eyebrow">Japan localization sample</p>
           <h1>One landing page, made ready for Japan.</h1>
-          <p class="lead">Below are two versions of the same page for a fictional US dog-treat brand: the English original, and a version rebuilt for Japanese shoppers. The table lists what changed and why.</p>
+          <p class="lead">Two versions of the same page for a fictional US dog-treat brand: the English original, and a version rebuilt for Japanese shoppers. Not just translated, but reworked in price, shipping, legal notices, tone and typography.</p>
+          <!-- Add one sentence about the author here when the name is decided -->
           <div class="compare-links">
             <a class="btn btn--block" href="en/index.html">Before: English page</a>
             <a class="btn btn--block" href="ja/index.html" lang="ja">After: 日本語ページ</a>
           </div>
         </div>
+        <!-- Desktop screenshots on wide screens, phone screenshots on phones -->
+        <picture>
+          <source media="(min-width: 760px)" srcset="assets/overview-desktop.webp" width="1200" height="1070">
+          <img class="hero__image" src="assets/overview-phone.webp" alt="Screenshots of the two pages: the English original with a golden retriever, and the Japanese version with a corgi and a small dog" width="1200" height="800">
+        </picture>
       </div>
     </section>
 
-    <section class="section section--tint">
+    <!-- 2. Before / After preview -->
+    <section class="section section--tint" aria-labelledby="preview-h">
       <div class="container">
-        <h2>What changed for Japan</h2>
+        <p class="eyebrow">Before / After</p>
+        <h2 id="preview-h">Same product, different buying experience</h2>
+        <p class="lead">A short preview of both pages. Open either one to see the full page.</p>
+
+        <div class="ba-grid">
+          <article class="browser" aria-label="English page preview">
+            <div class="browser__bar"><span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__url">cedarandpaw.example</span></div>
+            <div class="browser__body">
+              <span class="lang-tag lang-tag--en">Before: English / US</span>
+              <h3 class="browser__title">Treats your dog will love. Ingredients you can trust.</h3>
+              <p class="browser__sub">Small-batch, single-protein dog treats made with five simple ingredients in Oregon, USA.</p>
+              <ul class="spec-list">
+                <li>Price in dollars, tax not shown</li>
+                <li>Ships worldwide in 7–14 business days; duties may apply</li>
+                <li>Email is the only contact channel</li>
+              </ul>
+              <div class="price-line">
+                <span class="price-line__amount">$24.00 <small>+ shipping</small></span>
+                <span class="price-line__ship">Free shipping over $50</span>
+              </div>
+              <a class="btn btn--ghost browser__action" href="en/index.html">Open the English page</a>
+            </div>
+          </article>
+
+          <article class="browser" aria-label="Japanese page preview" lang="ja">
+            <div class="browser__bar"><span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__url">cedarandpaw.example/ja/</span></div>
+            <div class="browser__body">
+              <span class="lang-tag lang-tag--ja">After：日本語 / 日本向け</span>
+              <h3 class="browser__title">愛犬が喜ぶ<wbr>おやつを、<wbr>安心の原材料で。</h3>
+              <p class="browser__sub">アメリカ・オレゴン州の小さなキッチンで、5つのシンプルな素材だけを使って焼き上げた、サーモンのドッグトリーツです。</p>
+              <ul class="spec-list">
+                <li>価格は円・税込表示。送料無料の条件も先に明記</li>
+                <li>国内発送で2〜4営業日。関税はかかりません</li>
+                <li>問い合わせはメール・電話・LINE、受付時間つき</li>
+              </ul>
+              <div class="price-line">
+                <span class="price-line__amount">3,480円 <small>（税込）</small></span>
+                <span class="price-line__ship">8,000円以上のご購入で、送料が無料になります。</span>
+              </div>
+              <a class="btn btn--ghost browser__action" href="ja/index.html">日本語ページを開く</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What changed -->
+    <section class="section" aria-labelledby="changes-h">
+      <div class="container">
+        <h2 id="changes-h">What changed for Japan</h2>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Area</th><th scope="col">English original</th><th scope="col">Japan version</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Price</th><td>US dollars</td><td>Yen, tax included, with the free-shipping rule in yen</td></tr>
-              <tr><th scope="row">Shipping</th><td>Worldwide, 7–14 days, duties may apply</td><td>Shipped within Japan, 2–4 days, no duties (Japanese shoppers value speed and certainty)</td></tr>
-              <tr><th scope="row">Wording</th><td>"Gentle on sensitive tummies" (sounds like a health claim)</td><td>"Grain-free, no additives" (facts only). Claims about effects need care in Japan</td></tr>
-              <tr><th scope="row">Legal notices</th><td>None</td><td>Notice under the Specified Commercial Transactions Act and pet-food labeling items in the footer</td></tr>
-              <tr><th scope="row">Contact</th><td>Email only</td><td>Email and LINE, with a stated reply time</td></tr>
-              <tr><th scope="row">Payment</th><td>Cards</td><td>Cards plus convenience-store payment, PayPay and Amazon Pay (examples)</td></tr>
-              <tr><th scope="row">Typography</th><td>Latin fonts</td><td>Japanese fonts, looser line height, shorter sentences</td></tr>
-              <tr><th scope="row">Tone</th><td>Friendly and casual</td><td>Polite Japanese (です・ます) with natural pet-owner wording</td></tr>
-              <tr><th scope="row">Dog size guide</th><td>Pounds</td><td>Kilograms, centered on small dogs</td></tr>
+          <!-- Explicit roles keep the table readable when it is shown as cards on phones -->
+          <table class="data-table changes-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Area</th><th scope="col" role="columnheader">English original</th><th scope="col" role="columnheader">Japan version</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-label="English original">US dollars</td><td role="cell" data-label="Japan version">Yen, tax included, with the free-shipping rule in yen</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Shipping</th><td role="cell" data-label="English original">Worldwide, 7–14 business days, duties may apply</td><td role="cell" data-label="Japan version">Shipped within Japan, 2–4 business days, no duties (Japanese shoppers value speed and certainty)</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Wording</th><td role="cell" data-label="English original">"Gentle on sensitive tummies" (sounds like a health claim)</td><td role="cell" data-label="Japan version">"Grain-free, no additives" (facts only). Claims about effects need care in Japan</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Legal notices</th><td role="cell" data-label="English original">None</td><td role="cell" data-label="Japan version">Notice under the Specified Commercial Transactions Act and pet-food labeling items in the footer</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell" data-label="English original">Email only</td><td role="cell" data-label="Japan version">Email, phone and LINE, with stated hours and reply time</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Payment</th><td role="cell" data-label="English original">Cards</td><td role="cell" data-label="Japan version">Cards plus convenience-store payment, PayPay and Amazon Pay</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Typography</th><td role="cell" data-label="English original">Latin fonts</td><td role="cell" data-label="Japan version">Japanese fonts, looser line height, shorter sentences</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Tone</th><td role="cell" data-label="English original">Friendly and casual</td><td role="cell" data-label="Japan version">Polite Japanese (<span lang="ja">です・ます</span>) with natural pet-owner wording</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Dog size guide</th><td role="cell" data-label="English original">Pounds</td><td role="cell" data-label="Japan version">Kilograms, centered on small dogs</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Legal items are shown as a sample. In a real project, they are checked with the client and a specialist.</p>
+        <p class="note">Legal items are shown as a sample. In a real project, they are checked with the client and a specialist.</p>
       </div>
     </section>
 
-    <section class="section">
+    <!-- 4. Process -->
+    <section class="section section--tint" aria-labelledby="process-h">
       <div class="container">
-        <h2>About this sample</h2>
-        <p>Built with plain HTML, SCSS and a little JavaScript. Responsive from phone to desktop. The brand, copy and reviews are fictional; all photos are placeholders.</p>
-        <p>Need your site brought to the Japanese market? Send me your URL and a short description.</p>
-        <p>
-          <a class="btn" href="mailto:ayaka.o.official@gmail.com?subject=Japan%20localization%20inquiry">Email me</a>
-          <!-- Add the LinkedIn link here when the URL is ready -->
-        </p>
-        <p>Or write to <a href="mailto:ayaka.o.official@gmail.com">ayaka.o.official@gmail.com</a>.</p>
+        <p class="eyebrow">Process</p>
+        <h2 id="process-h">How a page gets ready for Japan</h2>
+        <ol class="steps">
+          <li class="step"><span class="step__num">STEP 1</span><h3 class="step__title">Read the original</h3><p class="step__text">Read the English page and list every place a Japanese shopper would pause: “How much in total?” “When does it arrive?” “Can I cancel?”</p></li>
+          <li class="step"><span class="step__num">STEP 2</span><h3 class="step__title">Rework it for Japan</h3><p class="step__text">Change price, shipping, legal notices, tone and fonts to match how people shop in Japan.</p></li>
+          <li class="step"><span class="step__num">STEP 3</span><h3 class="step__title">Build and check</h3><p class="step__text">Build the page and check it on phone and desktop sizes, including screen readers.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="section" aria-labelledby="contact-h">
+      <div class="container">
+        <div class="contact-cta" id="contact">
+          <h2 id="contact-h">Bringing your page to Japan?</h2>
+          <p class="contact-cta__text">Feel free to get in touch. A URL and a few words about what you have in mind are enough to start.</p>
+          <div class="contact-cta__actions">
+            <a class="btn btn--light" href="mailto:ayaka.o.official@gmail.com?subject=Japan%20localization%20inquiry">Email me</a>
+            <a class="btn btn--outline-light" href="https://github.com/ayaka-o-tech">GitHub</a>
+            <!-- Add the LinkedIn link here when the URL is ready -->
+          </div>
+          <p class="contact-cta__text">Email: <a href="mailto:ayaka.o.official@gmail.com">ayaka.o.official@gmail.com</a></p>
+        </div>
       </div>
     </section>
   </main>
