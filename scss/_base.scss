@@ -97,6 +97,9 @@ summary { cursor: pointer; }
 .note { font-size: $fs-sm; color: $muted; margin-top: 10px; }
 .note--on-dark { color: $line; } // $muted is too dark on dark backgrounds
 
+// Keeps a short run of text on one line (e.g. a weight range in parentheses)
+.nowrap { white-space: nowrap; }
+
 // Hidden on screen, still read by screen readers
 .visually-hidden {
   position: absolute !important;

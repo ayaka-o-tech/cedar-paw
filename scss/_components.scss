@@ -124,7 +124,13 @@
   border-radius: $radius;
   overflow: hidden;
   font-size: $fs-md;
-  th, td { padding: 14px 16px; border-bottom: 1px solid $line; }
+  // Japanese cells break only at <wbr> (no effect on English)
+  th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid $line;
+    word-break: keep-all;
+    @media (max-width: $bp-sm) { padding: 12px 10px; } // more room for the text on phones
+  }
   thead th { background: $moss; color: $white; }
   tbody th { font-weight: 600; width: 32%; }
   &__ours { font-weight: 700; color: $moss-dark; }
@@ -259,7 +265,7 @@
     thead { display: none; }
     &, tbody, tr, th, td { display: block; width: 100%; }
     tr { border-bottom: 2px solid $line; padding: 10px 0; }
-    tbody th { font-family: $font-head-en; font-size: $fs-base; padding-bottom: 2px; border: 0; }
+    tbody th { font-family: $font-head-en; font-size: $fs-base; padding: 14px 16px 2px; border: 0; }
     td { border: 0; padding: 4px 16px; }
     td::before {
       content: attr(data-label);
@@ -423,6 +429,7 @@
   &__table {
     font-size: $fs-sm;
     th, td { padding: 10px 12px; border-bottom: 1px solid $line-dark; }
-    th { font-weight: 600; width: 34%; }
+    // Keep item names whole; long ones get <wbr> in the HTML
+    th { font-weight: 600; width: 34%; word-break: keep-all; }
   }
 }
