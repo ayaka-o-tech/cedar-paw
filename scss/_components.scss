@@ -84,6 +84,37 @@
   }
 }
 
+// ---- Back-to-top button ----
+// Hidden until main.js adds the modifier (after the hero scrolls out of view)
+.page-top {
+  position: fixed;
+  right: $gutter;
+  bottom: $gutter;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: $moss;
+  color: $white;
+  box-shadow: $shadow;
+  opacity: 0;
+  visibility: hidden; // also keeps it out of the tab order while hidden
+  transition: opacity 0.2s ease, visibility 0.2s ease, background 0.15s ease;
+  &:hover { background: $moss-dark; color: $white; }
+  &--visible { opacity: 1; visibility: visible; }
+  &__icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
 // ---- Hero ----
 .hero {
   padding: 48px 0 64px;

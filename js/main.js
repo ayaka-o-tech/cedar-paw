@@ -26,3 +26,14 @@
   box.addEventListener("change", update);
   update();
 })();
+
+// Back-to-top button: shown once the hero has scrolled out of view.
+(() => {
+  const button = document.querySelector("[data-page-top]");
+  const hero = document.querySelector(".hero");
+  if (!button || !hero) return;
+
+  new IntersectionObserver(([entry]) => {
+    button.classList.toggle("page-top--visible", !entry.isIntersecting);
+  }).observe(hero);
+})();
