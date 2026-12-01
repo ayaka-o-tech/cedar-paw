@@ -265,7 +265,8 @@
     thead { display: none; }
     &, tbody, tr, th, td { display: block; width: 100%; }
     tr { border-bottom: 2px solid $line; padding: 10px 0; }
-    tbody th { font-family: $font-head-en; font-size: $fs-base; padding: 14px 16px 2px; border: 0; }
+    // width overrides the 32% column width from .data-table
+    tbody th { font-family: $font-head-en; font-size: $fs-base; padding: 14px 16px 2px; border: 0; width: 100%; }
     td { border: 0; padding: 4px 16px; }
     td::before {
       content: attr(data-label);
