@@ -412,13 +412,14 @@
     font-size: $fs-base;
     margin-bottom: 0.6em;
   }
+  // Section headings inside the footer (contact, legal notices)
+  &__heading { font-size: $fs-base; }
 }
 
 // Legal notices in the Japanese footer
 .legal {
   margin-top: 24px;
-  &__title { font-size: $fs-base; }
-  .table-wrap + &__title { margin-top: 24px; }
+  .table-wrap + .site-footer__heading { margin-top: 24px; }
   &__table {
     font-size: $fs-sm;
     th, td { padding: 10px 12px; border-bottom: 1px solid $line-dark; }
