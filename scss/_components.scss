@@ -70,18 +70,6 @@
     border: 2px solid $moss;
     &:hover { background: $moss-light; color: $moss-dark; }
   }
-  // Buttons on the dark contact panel
-  &--light {
-    background: $cream;
-    color: $ink;
-    &:hover { background: $white; color: $ink; }
-  }
-  &--outline-light {
-    background: transparent;
-    color: $cream;
-    border: 2px solid $sand-dark;
-    &:hover { background: rgba($white, 0.12); color: $white; }
-  }
 }
 
 // ---- Back-to-top button ----
@@ -344,12 +332,11 @@
   border-radius: $radius-lg;
   padding: 38px 30px;
   &__text {
+    margin: 0;
     color: $sand;
     line-height: 1.85;
     max-width: 38em;
-    a { color: $cream; }
   }
-  &__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 16px; }
 }
 
 // =========================================================
