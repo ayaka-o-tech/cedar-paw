@@ -35,6 +35,3 @@ All photos are from [Unsplash](https://unsplash.com/) under the [Unsplash Licens
   - `assets/ingredient-coconut-oil.webp`: photo by Tijana Drndarski (https://unsplash.com/@izgubljenausvemiru), https://images.unsplash.com/photo-1588413333412-82148535db53
   - `assets/ingredient-rosemary.webp`: photo by 360floralflaves (https://unsplash.com/@360floralflaves), https://images.unsplash.com/photo-1726994803809-0e065bd4b25b
 - `assets/product-bag.webp` (buy box): photo by Vitalii Abakumov (https://unsplash.com/@scoutori), https://unsplash.com/photos/luNZR9Mcys4. The Cedar & Paw label was added to the blank bag.
-
-## Contact
-Want your site ready for Japan? Email ayaka.o.official@gmail.com or see https://github.com/ayaka-o-tech.
