@@ -109,17 +109,23 @@
       <div class="container">
         <p class="eyebrow">Shop</p>
         <h2>Salmon &amp; Sweet Potato Treats</h2>
-        <div class="buybox" data-buybox data-locale="en-US" data-currency="USD" data-base="24" data-discount="0.1">
+        <div class="buybox" data-buybox data-locale="en-US" data-currency="USD" data-free-shipping="50">
           <img class="buybox__photo" src="../assets/product-bag.webp" alt="A kraft paper bag of Cedar &amp; Paw Salmon &amp; Sweet Potato treats, 8 oz" width="1200" height="750" loading="lazy">
-          <p>8 oz bag</p>
-          <fieldset class="choices">
-            <legend class="visually-hidden">Choose a plan</legend>
-            <label class="choice"><input type="radio" name="plan" value="once"><span><strong>One-time purchase</strong></span></label>
-            <label class="choice"><input type="radio" name="plan" value="subscribe" checked><span><strong>Subscribe &amp; save 10%</strong><small>Delivered every 4 weeks. Skip or cancel anytime.</small></span></label>
-          </fieldset>
-          <p class="buybox__price" aria-live="polite" aria-atomic="true"><span data-price>$21.60</span></p>
-          <p class="buybox__price-note">Free shipping over $50.</p>
-          <button class="btn btn--block" type="button">Add to cart</button>
+          <div>
+            <p>8 oz bag</p>
+            <fieldset class="choices">
+              <legend class="visually-hidden">Choose a plan</legend>
+              <label class="choice"><input type="radio" name="plan" value="once" data-unit-price="24"><span class="choice__body"><strong>One-time purchase</strong><span>$24.00</span></span></label>
+              <label class="choice"><input type="radio" name="plan" value="subscribe" data-unit-price="21.6" checked><span class="choice__body"><strong>Subscribe &amp; save 10%</strong><span>$21.60</span><small class="choice__note">Delivered every 4 weeks. Skip or cancel anytime.</small></span></label>
+            </fieldset>
+            <div class="quantity"><span id="quantity-label">Quantity</span> <select class="quantity__select" aria-labelledby="quantity-label" data-quantity><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="buybox__price"><span class="buybox__price-label">Total</span> <span data-price>$21.60</span></p>
+              <p class="buybox__price-note"><span data-shipping-remaining>Free shipping over $50 (<span data-shipping-amount>$28.40</span> to go).</span><span data-shipping-free hidden>This order ships free.</span></p>
+            </div>
+            <button class="btn btn--block" type="button" data-add-to-cart>Add to cart</button>
+            <p class="buybox__status" role="status"><span data-cart-message hidden>Added to cart. Bags in your cart: <span data-cart-count>0</span></span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -134,8 +140,8 @@
             <thead><tr><th scope="col">Dog size</th><th scope="col">Treats per day</th></tr></thead>
             <tbody>
               <tr><th scope="row">Small (up to 10 lb)</th><td>2–3</td></tr>
-              <tr><th scope="row">Medium (10–30 lb)</th><td>4–6</td></tr>
-              <tr><th scope="row">Large (30 lb+)</th><td>6–8</td></tr>
+              <tr><th scope="row">Medium (over 10 to 30 lb)</th><td>4–6</td></tr>
+              <tr><th scope="row">Large (over 30 lb)</th><td>6–8</td></tr>
             </tbody>
           </table>
         </div>

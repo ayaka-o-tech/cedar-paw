@@ -365,14 +365,26 @@
   border: 2px solid $moss;
   border-radius: $radius;
   padding: 28px;
-  max-width: 520px;
-  &__photo { width: 100%; border-radius: $radius; margin-bottom: 20px; }
+  // Photo on the left, options and price on the right
+  @media (min-width: $bp-md) { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  &__photo {
+    width: 100%;
+    border-radius: $radius;
+    margin-bottom: 20px;
+    @media (min-width: $bp-md) { aspect-ratio: 1; object-fit: cover; margin-bottom: 0; }
+  }
   &__price {
     font-family: $font-head-en;
     font-size: 2.2rem;
     font-weight: 700;
     margin: 12px 0 4px;
     &:lang(ja) { font-family: $font-price-ja; }
+  }
+  &__price-label {
+    font-family: $font-body-en;
+    font-size: $fs-md;
+    font-weight: 400;
+    &:lang(ja) { font-family: $font-body-ja; }
   }
   // "（税込）" stays in the body font next to the serif price
   &__tax {
@@ -382,7 +394,8 @@
     margin-left: 0.2em;
   }
   &__price-note { color: $muted; font-size: $fs-md; margin-bottom: 18px; }
-  &__note { font-size: $fs-sm; color: $muted; margin-top: 12px; }
+  &__status { margin: 10px 0 0; color: $moss; font-weight: 700; }
+  &__note { font-size: $fs-sm; color: $muted; margin: 12px 0 0; }
 }
 
 // Plan options (a fieldset of radio buttons)
@@ -403,7 +416,26 @@
   cursor: pointer;
   input { margin-top: 6px; accent-color: $moss; }
   &:has(input:checked) { border-color: $moss; background: $moss-light; }
-  small { display: block; color: $muted; }
+  // Plan name and price share a line when there is room
+  &__body { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
+  &__note { flex-basis: 100%; color: $muted; }
+}
+// The name is linked with aria-labelledby, not a <label>, so only the select itself reacts to clicks
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  &__select {
+    min-width: 76px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    background: $white;
+    color: $ink;
+    font: inherit;
+  }
 }
 
 // ---- Voices ----

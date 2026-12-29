@@ -1,27 +1,39 @@
-// Subscribe-and-save toggle: updates the price when the buyer switches plan.
+// Buy box: updates the total, the free-shipping note and the cart message.
 // Prices come from data attributes so each language page controls its own currency.
+// All wording stays in the HTML; the script only fills in numbers and shows or hides text.
 (() => {
   const box = document.querySelector("[data-buybox]");
   if (!box) return;
 
-  const priceEl = box.querySelector("[data-price]");
-  const { locale = "en-US", currency = "USD" } = box.dataset;
-  const base = Number(box.dataset.base);
-  const discount = Number(box.dataset.discount); // e.g. 0.1
+  const find = (name) => box.querySelector(`[data-${name}]`);
+  const { locale, currency } = box.dataset;
+  const freeShippingFrom = Number(box.dataset.freeShipping);
 
   // Japanese pages show prices as 3,480円, not with a yen sign.
-  // The "（税込）" label is static text in the HTML.
   const isYen = currency === "JPY";
   const formatter = isYen
     ? new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })
     : new Intl.NumberFormat(locale, { style: "currency", currency });
   const format = (amount) => (isYen ? `${formatter.format(amount)}円` : formatter.format(amount));
 
+  const getQuantity = () => Number(find("quantity").value);
+
   const update = () => {
-    const plan = box.querySelector("input[name='plan']:checked")?.value;
-    const amount = plan === "subscribe" ? base * (1 - discount) : base;
-    priceEl.textContent = format(amount);
+    const plan = box.querySelector("input[name='plan']:checked");
+    const total = Number(plan.dataset.unitPrice) * getQuantity();
+    const isFree = total >= freeShippingFrom;
+    find("price").textContent = format(total);
+    find("shipping-amount").textContent = format(freeShippingFrom - total);
+    find("shipping-remaining").hidden = isFree;
+    find("shipping-free").hidden = !isFree;
   };
+
+  let cartCount = 0;
+  find("add-to-cart").addEventListener("click", () => {
+    cartCount += getQuantity();
+    find("cart-count").textContent = cartCount;
+    find("cart-message").hidden = false;
+  });
 
   box.addEventListener("change", update);
   update();

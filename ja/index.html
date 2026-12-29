@@ -105,18 +105,24 @@
     <section class="section" id="buy">
       <div class="container">
         <h2>サーモン&amp;スイートポテト</h2>
-        <div class="buybox" data-buybox data-locale="ja-JP" data-currency="JPY" data-base="3480" data-discount="0.1">
+        <div class="buybox" data-buybox data-locale="ja-JP" data-currency="JPY" data-free-shipping="8000">
           <img class="buybox__photo" src="../assets/product-bag.webp" alt="Cedar &amp; Paw サーモン&amp;スイートポテトのクラフト紙の袋（内容量227g）" width="1200" height="750" loading="lazy">
-          <p>内容量 227g</p>
-          <fieldset class="choices">
-            <legend class="visually-hidden">購入方法を選ぶ</legend>
-            <label class="choice"><input type="radio" name="plan" value="once"><span><strong>1回のみ購入</strong></span></label>
-            <label class="choice"><input type="radio" name="plan" value="subscribe" checked><span><strong>定期便（10%オフ）</strong><small>4週間ごとにお届けします。</small></span></label>
-          </fieldset>
-          <p class="buybox__price" aria-live="polite" aria-atomic="true"><span data-price>3,132円</span><span class="buybox__tax">（税込）</span></p>
-          <p class="buybox__price-note">8,000円以上のご購入で、送料が無料になります。</p>
-          <button class="btn btn--block" type="button">カートに入れる</button>
-          <p class="buybox__note">お支払い方法：クレジットカード / コンビニ払い / PayPay / Amazon Pay</p>
+          <div>
+            <p>内容量 227g</p>
+            <fieldset class="choices">
+              <legend class="visually-hidden">購入方法を選ぶ</legend>
+              <label class="choice"><input type="radio" name="plan" value="once" data-unit-price="3480"><span class="choice__body"><strong>1回のみ購入</strong><span>3,480円（税込）</span></span></label>
+              <label class="choice"><input type="radio" name="plan" value="subscribe" data-unit-price="3132" checked><span class="choice__body"><strong>定期便（10%オフ）</strong><span>3,132円（税込）</span><small class="choice__note">4週間ごとにお届けします。</small></span></label>
+            </fieldset>
+            <div class="quantity"><span id="quantity-label">数量</span> <select class="quantity__select" aria-labelledby="quantity-label" data-quantity><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="buybox__price"><span class="buybox__price-label">合計</span> <span data-price>3,132円</span><span class="buybox__tax">（税込）</span></p>
+              <p class="buybox__price-note"><span data-shipping-remaining>8,000円以上のご購入で、送料が無料になります（あと<span data-shipping-amount>4,868円</span>）。</span><span data-shipping-free hidden>送料無料でお届けします。</span></p>
+            </div>
+            <button class="btn btn--block" type="button" data-add-to-cart>カートに入れる</button>
+            <p class="buybox__status" role="status"><span data-cart-message hidden>カートに追加しました（現在<span data-cart-count>0</span>袋）。</span></p>
+            <p class="buybox__note">お支払い方法：クレジットカード / コンビニ払い / PayPay / Amazon Pay</p>
+          </div>
         </div>
       </div>
     </section>
@@ -130,8 +136,8 @@
             <thead><tr><th scope="col">愛犬の<wbr>サイズ</th><th scope="col">1日の目安</th></tr></thead>
             <tbody>
               <tr><th scope="row">超小型・<wbr>小型犬<wbr><span class="nowrap">（〜5kg）</span></th><td>2〜3個</td></tr>
-              <tr><th scope="row">中型犬<wbr><span class="nowrap">（5〜15kg）</span></th><td>4〜6個</td></tr>
-              <tr><th scope="row">大型犬<wbr><span class="nowrap">（15kg〜）</span></th><td>6〜8個</td></tr>
+              <tr><th scope="row">中型犬<wbr><span class="nowrap">（5kg超〜15kg）</span></th><td>4〜6個</td></tr>
+              <tr><th scope="row">大型犬<wbr><span class="nowrap">（15kg超）</span></th><td>6〜8個</td></tr>
             </tbody>
           </table>
         </div>
@@ -188,7 +194,7 @@
               <tr><th scope="row">支払時期</th><td>ご注文時（コンビニ払いはご注文から7日以内）。定期便は、各回の発送時にお支払いいただきます。</td></tr>
               <tr><th scope="row">引渡時期</th><td>ご注文から2〜4営業日でお届け（日本国内の倉庫から発送）</td></tr>
               <tr><th scope="row">返品・交換</th><td>開封前の商品は、到着後30日以内なら返品できます（返送料は当店負担）。開封後の返品はお受けしていません。</td></tr>
-              <tr><th scope="row">定期便</th><td>4週間ごとにお届け、各回3,132円（税込）。回数の縛りはありません。次回お届けの5日前までなら、マイページからスキップ・解約できます。</td></tr>
+              <tr><th scope="row">定期便</th><td>4週間ごとにお届け、各回1袋あたり3,132円（税込）。回数の縛りはありません。次回お届けの5日前までなら、マイページからスキップ・解約できます。</td></tr>
             </tbody>
           </table>
         </div>
